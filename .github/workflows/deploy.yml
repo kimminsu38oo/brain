@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - v5
+  repository_dispatch:
+    types: [notes-updated]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: kimminsu38oo/brain-notes
+          path: content
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
